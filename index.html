@@ -3,50 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Feliz Natal - Bel</title>
+<title>Feliz Natal!</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:grid;place-items:center;background:#12040a;font-family:system-ui,sans-serif;color:#fff6e5;padding:12px}
-.card{width:min(100%,400px);min-height:670px;border-radius:24px;border:2px solid #ffd987;background:linear-gradient(#1a0f33,#540d1d 55%,#1f050a);padding:38px 16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;position:relative;overflow:hidden}
+body{min-height:100vh;display:grid;place-items:center;background:#100309;font-family:system-ui,sans-serif;color:#fff6e5;padding:12px}
+.card{width:min(100%,410px);min-height:690px;border-radius:24px;border:2px solid #ffd987;background:linear-gradient(#140c2e,#4a0b1b 55%,#1b0409);padding:36px 14px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;position:relative;overflow:hidden;box-shadow:0 20px 50px #000}
 .lights{position:absolute;top:0;inset-inline:0;display:flex;justify-content:space-around;border-top:3px solid #222;z-index:7}
 .bulb{width:11px;height:16px;border-radius:50%;margin-top:2px;animation:blink .9s infinite alternate}
 .bulb:nth-child(odd){background:#ff3b3b;box-shadow:0 0 10px #ff3b3b}
 .bulb:nth-child(even){background:#ffd93d;box-shadow:0 0 10px #ffd93d;animation-delay:.45s}
 @keyframes blink{from{opacity:.35}to{opacity:1;transform:scale(1.15)}}
 .flake{position:absolute;top:-15px;color:#fff;pointer-events:none;z-index:6;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(720px) rotate(360deg);opacity:.2}}
-h1{font-size:1.65rem;color:#ffd987;z-index:5}
-.scene{position:relative;width:100%;height:390px;display:flex;align-items:flex-end;justify-content:center;z-index:4}
-.side{position:absolute;bottom:14px;font-size:2.2rem;line-height:1.1;z-index:2;pointer-events:none}
-.tree{left:8px;font-size:4.4rem;filter:drop-shadow(0 0 12px #38e54d)}
-.nativity{right:8px;background:rgba(255,217,135,.14);border:1.5px solid #ffd987;border-radius:14px 14px 4px 4px;padding:6px 8px;font-size:1.45rem}
-.nativity span{display:block;font-size:.62rem;color:#ffd987;margin-top:2px}
-.stage{position:relative;width:250px;height:350px;display:grid;place-items:end center;cursor:pointer;z-index:4}
-.pop{position:absolute;bottom:64px;width:230px;transform:translateY(90px) scale(.35);opacity:0;transition:.85s cubic-bezier(.22,1.28,.36,1)}
-.stage.open .pop{transform:translateY(-36px) scale(1);opacity:1;z-index:5}
-.pop img{width:100%;border-radius:16px;border:3px solid #ffd987;box-shadow:0 12px 26px #000}
-.box{position:relative;width:130px;height:88px;background:#c9182b;border-radius:10px;border:2px solid #ffd987;z-index:4}
-.box::before{content:"";position:absolute;inset:0 54px;background:#ffd987}
-.lid{position:absolute;top:-20px;left:-7px;width:144px;height:26px;background:#ef233c;border-radius:8px;border:2px solid #ffd987;transform-origin:left bottom;transition:.6s}
-.stage.open .lid{transform:rotate(-40deg) translate(-10px,-18px)}
-.ground{position:absolute;bottom:0;inset-inline:-10%;height:30px;background:#eef4f8;border-radius:50% 50% 0 0;z-index:1}
-.btn{z-index:5;background:rgba(255,217,135,.22);border:1.5px solid #ffd987;color:#fff4d2;padding:9px 16px;border-radius:99px;font-weight:700;cursor:pointer;margin:2px}
+@keyframes fall{to{transform:translateY(730px) rotate(360deg);opacity:.2}}
+h1{font-size:1.85rem;color:#ffd987;text-shadow:0 3px 10px #000;z-index:5}
+.scene{position:relative;width:100%;height:420px;z-index:4}
+.tree{position:absolute;left:4px;bottom:16px;font-size:4.6rem;line-height:1;filter:drop-shadow(0 0 14px #38e54d);z-index:2;pointer-events:none}
+.nativity{position:absolute;left:8px;bottom:145px;width:195px;display:flex;flex-direction:column;align-items:center;z-index:3;pointer-events:none}
+.beth-star{font-size:1.7rem;margin-bottom:-6px;filter:drop-shadow(0 0 12px #ffd987);animation:blink 1s infinite alternate}
+.roof{width:190px;height:44px;background:linear-gradient(#8c5828,#4d2c0e);clip-path:polygon(50% 0%,0% 100%,100% 100%);border-bottom:3px solid #ffd987}
+.stable{width:172px;height:96px;background:radial-gradient(circle,rgba(255,220,120,.5),rgba(42,18,6,.92));border:4px solid #593514;border-top:none;display:flex;align-items:flex-end;justify-content:space-around;padding:0 6px 6px;box-shadow:0 0 24px rgba(255,217,135,.35)}
+.person{display:flex;flex-direction:column;align-items:center}
+.halo{width:16px;height:5px;border:1.5px solid #ffd987;border-radius:50%;margin-bottom:-2px;box-shadow:0 0 6px #ffd987}
+.emoji{font-size:2rem;line-height:1}
+.crib{display:flex;flex-direction:column;align-items:center}
+.jesus{font-size:1.55rem;line-height:1;filter:drop-shadow(0 0 10px #fff2a6)}
+.hay{width:38px;height:14px;background:linear-gradient(#f4c430,#b8860b);border-radius:4px 4px 10px 10px;border:1.5px solid #593514;margin-top:-2px}
+.stage{position:absolute;right:8px;bottom:14px;width:195px;height:375px;display:grid;place-items:end center;cursor:pointer;z-index:5}
+.pop{position:absolute;bottom:58px;width:185px;transform:translateY(80px) scale(.3);opacity:0;transition:.85s cubic-bezier(.22,1.28,.36,1)}
+.stage.open .pop{transform:translateY(-34px) scale(1);opacity:1;z-index:6}
+.pop img{width:100%;border-radius:14px;border:3px solid #ffd987;box-shadow:0 12px 26px #000}
+.box{position:relative;width:112px;height:76px;background:#c9182b;border-radius:9px;border:2px solid #ffd987;z-index:5}
+.box::before{content:"";position:absolute;inset:0 46px;background:#ffd987}
+.lid{position:absolute;top:-18px;left:-6px;width:124px;height:22px;background:#ef233c;border-radius:7px;border:2px solid #ffd987;transform-origin:left bottom;transition:.6s}
+.stage.open .lid{transform:rotate(-42deg) translate(-8px,-16px)}
+.ground{position:absolute;bottom:0;inset-inline:-10%;height:28px;background:#eef4f8;border-radius:50% 50% 0 0;z-index:1}
+.btn{z-index:5;background:rgba(255,217,135,.22);border:1.5px solid #ffd987;color:#fff4d2;padding:9px 15px;border-radius:99px;font-weight:700;cursor:pointer;margin:2px}
 </style>
 </head>
 <body>
 <main class="card" id="c">
   <div class="lights" id="l"></div>
-  <div style="z-index:5"><div style="font-size:1.8rem">🌟</div><h1>Feliz Natal, Bel!</h1></div>
+  <div style="z-index:5"><div style="font-size:1.7rem">🌟</div><h1>Feliz Natal!</h1></div>
   <div class="scene">
-    <div class="side tree">🎄</div>
+    <div class="nativity">
+      <div class="beth-star">⭐</div>
+      <div class="roof"></div>
+      <div class="stable">
+        <div class="person"><div class="halo"></div><div class="emoji">🧔🏽‍♂️</div></div>
+        <div class="crib"><div class="halo"></div><div class="jesus">👶✨</div><div class="hay"></div></div>
+        <div class="person"><div class="halo"></div><div class="emoji">🧕🏽</div></div>
+      </div>
+    </div>
+    <div class="tree">🎄</div>
     <div class="stage" id="s" onclick="go()">
       <div class="pop"><img src="download.webp" alt="Bel"></div>
       <div class="box"><div class="lid"></div></div>
     </div>
-    <div class="side nativity">⭐<br>🧔🏽‍♂️👶✨🧕🏽<span>Presépio</span></div>
     <div class="ground"></div>
   </div>
-  <p style="z-index:5;font-size:.9rem;max-width:30ch">Que a luz do Natal traga paz, saúde e alegria! 🎄✨</p>
+  <p style="z-index:5;font-size:.9rem;max-width:32ch">Que o nascimento do Menino Jesus encha seu lar de paz, saúde e alegria! <strong>Com carinho, Bel ✨</strong></p>
   <div style="z-index:5">
     <button class="btn" onclick="go()">🎁 Abrir / Fechar</button>
     <button class="btn" onclick="bells()">🔔 Sinos</button>
