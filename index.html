@@ -3,63 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#06152d">
+<meta name="theme-color" content="#020817">
 <title>Feliz Ano Novo 2027!</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;}
-body{min-height:100vh;overflow-x:hidden;color:#fff;font-family:Georgia,'Times New Roman',serif;background:#06152d}
-/* Céu azul contínuo, sem mar, areia ou chão. */
-.cena{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,#061b46 0%,#07539a 48%,#168bd0 100%);z-index:0}
-.estrelas{position:absolute;inset:0;opacity:.9;background-image:radial-gradient(#fff 1px,transparent 1.7px),radial-gradient(#ffe2a0 1px,transparent 1.8px);background-size:71px 67px,113px 107px;background-position:12px 18px,43px 51px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;overflow-x:hidden;color:#fff;font-family:Georgia,'Times New Roman',serif;background:#020817}
+.cena{position:fixed;inset:0;overflow:hidden;z-index:0;background:linear-gradient(180deg,#010513 0%,#03102c 45%,#071b3d 100%)}
+.estrelas{position:absolute;inset:0;opacity:1;background-image:radial-gradient(#fff 1px,transparent 1.7px),radial-gradient(#d7e8ff 1px,transparent 1.8px),radial-gradient(#ffe2a0 1px,transparent 2px);background-size:71px 67px,113px 107px,173px 151px;background-position:12px 18px,43px 51px,80px 30px}
 .luar{position:absolute;top:8%;right:13%;width:58px;height:58px;border-radius:50%;background:#fff1c9;box-shadow:0 0 30px 12px #ffd98a88,0 0 100px 35px #ffcf7040}
-.mar{position:absolute;left:0;right:0;bottom:13%;height:34%;background:linear-gradient(#14516b,#082943 90%);}
-.mar:before{content:"";position:absolute;inset:8% 0 0;background:repeating-linear-gradient(174deg,transparent 0 13px,#a9e8e055 14px,transparent 17px 28px);opacity:.7}
-.reflexo{position:absolute;bottom:13%;left:50%;width:42%;height:28%;transform:translateX(-50%);background:linear-gradient(180deg,#ffe2a966,transparent);filter:blur(17px)}
-.areia{position:absolute;bottom:0;left:0;right:0;height:19%;background:linear-gradient(180deg,#b7794d,#e9b77d 75%,#f4d2a0)}
-.palmeira{position:absolute;bottom:14%;width:190px;height:310px;opacity:.82;filter:drop-shadow(0 0 9px #ffc76b55)}
-.palmeira.esq{left:-28px}.palmeira.dir{right:-28px;transform:scaleX(-1)}
-.palmeira:before{content:"";position:absolute;bottom:0;left:78px;width:13px;height:270px;border-radius:50%;background:linear-gradient(90deg,#171b20,#65402b);transform:rotate(8deg)}
-.palmeira:after{content:"";position:absolute;top:0;left:5px;width:180px;height:110px;background:repeating-conic-gradient(from 250deg at 50% 90%,transparent 0deg 7deg,#071b20 8deg 14deg,transparent 15deg 24deg);clip-path:polygon(50% 100%,0 0,34% 35%,45% 0,55% 34%,100% 0,67% 57%)}
-.luzes{position:absolute;bottom:17%;left:5%;width:90%;height:3px;background:#ffd98a;box-shadow:0 0 12px #ffcf70,0 0 35px #ffcf70;opacity:.45}
-#fogos{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 14px 70px;text-align:center}
-.cartao{width:min(760px,100%);padding:25px 20px 30px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
-.chamada{position:relative;z-index:2;margin:0;color:#ffe5a8;font-size:clamp(2.5rem,8vw,5.3rem);line-height:1.03;text-shadow:0 0 12px #ffc75b,0 0 34px #ff9e36}
-.ano{position:relative;z-index:2;margin:5px 0 0;font:800 clamp(2.2rem,7vw,4.2rem)/1 Arial,sans-serif;letter-spacing:.2em;color:#fff;text-shadow:0 3px 0 #a45c24,0 0 25px #ffd88a}
-.intro{position:relative;z-index:2;margin:10px 0 0;color:#fff3d9;font:600 .9rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-.foto-wrap{width:min(430px,92%);height:clamp(330px,54vh,490px);margin:0 auto;position:relative;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateY(45px) scale(.94);animation:entrada 1.6s cubic-bezier(.2,.8,.2,1) 1.35s forwards}
+.cartao{width:min(760px,100%);padding:25px 20px 30px;background:transparent}
+.chamada{position:relative;z-index:5;margin:0;color:#ffe5a8;font-size:clamp(2.5rem,8vw,5.3rem);line-height:1.03;text-shadow:0 0 12px #ffc75b,0 0 34px #ff9e36}
+.ano{position:relative;z-index:5;margin:5px 0 0;font:800 clamp(2.2rem,7vw,4.2rem)/1 Arial,sans-serif;letter-spacing:.2em;color:#fff;text-shadow:0 3px 0 #a45c24,0 0 25px #ffd88a}
+.intro{position:relative;z-index:5;margin:10px 0 0;color:#fff3d9;font:600 .9rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.foto-wrap{width:min(430px,92%);height:clamp(330px,54vh,490px);margin:0 auto;position:relative;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateY(30px) scale(.96);animation:entrada 1.4s ease-out 1s forwards}
 .foto-wrap:before{content:"";position:absolute;bottom:7px;width:85%;height:58%;border-radius:50%;background:radial-gradient(ellipse,#ffd27a77,transparent 70%);filter:blur(16px)}
-.foto{position:relative;z-index:1;height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 22px #0008)}
+.foto{position:relative;z-index:5;height:100%;width:100%;object-fit:contain;object-position:center bottom;opacity:1;filter:contrast(1.12) brightness(1.08) saturate(1.08) drop-shadow(0 8px 15px #000)}
 @keyframes entrada{to{opacity:1;transform:translateY(0) scale(1)}}
-.mensagem{position:relative;z-index:2;max-width:590px;margin:8px auto 0;color:#fff8ed;font-size:clamp(1.05rem,2.8vw,1.35rem);line-height:1.55;text-shadow:0 2px 8px #0009}
-.brinde{position:relative;z-index:2;margin:17px 0 0;color:#ffdf9a;font:600 1rem Arial,sans-serif;letter-spacing:.04em}
-.assinatura{position:relative;z-index:5;margin:18px 0 0;font:italic 800 clamp(1.45rem,4.5vw,2.15rem) Arial,sans-serif;letter-spacing:.035em;color:#fff;text-shadow:0 2px 5px #07345f,0 0 12px #fff,0 0 26px #ffe29a;opacity:1}
-@media(max-width:480px){.cartao{padding:23px 12px 26px}.foto-wrap{height:370px}.palmeira{transform:scale(.72);transform-origin:bottom left}.palmeira.dir{transform:scaleX(-1) scale(.72);transform-origin:bottom right}}
+.mensagem{position:relative;z-index:5;max-width:590px;margin:8px auto 0;color:#fff8ed;font-size:clamp(1.05rem,2.8vw,1.35rem);line-height:1.55;text-shadow:0 2px 8px #0009}
+.brinde{position:relative;z-index:5;margin:17px 0 0;color:#ffdf9a;font:600 1rem Arial,sans-serif;letter-spacing:.04em}
+.assinatura{position:relative;z-index:5;margin:18px 0 0;font:italic 800 clamp(1.45rem,4.5vw,2.15rem) Arial,sans-serif;letter-spacing:.035em;color:#fff;text-shadow:0 2px 5px #07345f,0 0 12px #fff,0 0 26px #ffe29a}
+@media(max-width:480px){.cartao{padding:23px 12px 26px}.foto-wrap{height:370px}}
 @media(prefers-reduced-motion:reduce){.foto-wrap{opacity:1;transform:none;animation:none}#fogos{display:none}}
 </style>
 </head>
 <body>
 <div class="cena" aria-hidden="true"><div class="estrelas"></div><div class="luar"></div></div>
-<canvas id="fogos" aria-hidden="true"></canvas>
+<canvas id="fogos" style="position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none" aria-hidden="true"></canvas>
 <main><section class="cartao">
-<h1 class="chamada">Feliz Ano Novo!</h1><p class="ano">2027</p><p class="intro">Uma noite para celebrar novos começos ✨</p>
-<div class="foto-wrap"><img class="foto" src="minha-foto.png" alt="Mulher sorrindo e brindando com uma taça de champanhe"></div>
+<h1 class="chamada">Feliz Ano Novo!</h1>
+<p class="ano">2027</p>
+<p class="intro">Uma noite para celebrar novos começos ✨</p>
+<div class="foto-wrap"><img class="foto" src="minha-foto.png" alt="Bel sorrindo e brindando com uma taça"></div>
 <p class="mensagem">Bel deseja a você e sua família um Feliz Ano Novo! Que 2027 seja um ano de muita saúde, paz, amor, prosperidade e abundantes bênçãos. Que não faltem motivos para sorrir, sonhos para realizar e conquistas para celebrar!</p>
 <p class="brinde">🥂 Feliz 2027! Que seja um ano extraordinário!</p>
 <p class="assinatura">Com carinho, Bel! ❤️</p>
 </section></main>
 <script>
 (()=>{
- const canvas=document.getElementById('fogos'),ctx=canvas.getContext('2d');let w,h,rockets=[],sparks=[],last=0;
+ const canvas=document.getElementById('fogos');
+ const ctx=canvas.getContext('2d');
+ let w,h,rockets=[],sparks=[],last=0;
  const colors=['#ffd166','#ff5c8a','#f7aef8','#70e1ff','#ffffff','#b8f28b','#ff9f43','#c9a0ff'];
- function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0)}
+ function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)}
  addEventListener('resize',resize);resize();
- function launch(){const x=35+Math.random()*(w-70),y=h+8,target=45+Math.random()*h*.48,c=colors[Math.floor(Math.random()*colors.length)];rockets.push({x,y,tx:x+(Math.random()-.5)*90,ty:target,v:5+Math.random()*2.5,c,trail:[]})}
- function burst(x,y,c){const n=105+Math.floor(Math.random()*65),kind=Math.random();for(let i=0;i<n;i++){const a=Math.PI*2*i/n+(Math.random()-.5)*.12,sp=(kind<.3?2.2+Math.random()*2.5:1.1+Math.random()*5.1);sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:55+Math.random()*45,max:100,c,size:1+Math.random()*2.3,tw:Math.random()})}sparks.push({x,y,vx:0,vy:0,life:18,max:18,c,size:5,flash:true})}
+ function launch(){const x=35+Math.random()*(w-70);const y=h+8,target=45+Math.random()*h*.48;const c=colors[Math.floor(Math.random()*colors.length)];rockets.push({x,y,tx:x+(Math.random()-.5)*90,ty:target,v:5+Math.random()*2.5,c,trail:[]})}
+ function burst(x,y,c){const n=105+Math.floor(Math.random()*65),kind=Math.random();for(let i=0;i<n;i++){const a=Math.PI*2*i/n+(Math.random()-.5)*.12;const sp=kind<.3?2.2+Math.random()*2.5:1.1+Math.random()*5.1;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:55+Math.random()*45,max:100,c,size:1+Math.random()*2.3,tw:Math.random()})}sparks.push({x,y,vx:0,vy:0,life:18,max:18,c,size:5,flash:true})}
  function frame(t){ctx.clearRect(0,0,w,h);if(t-last>390){launch();last=t}
  rockets=rockets.filter(r=>{r.trail.push({x:r.x,y:r.y});if(r.trail.length>7)r.trail.shift();r.y-=r.v;r.x+=(r.tx-r.x)*.018;ctx.strokeStyle=r.c;ctx.lineWidth=2;ctx.beginPath();r.trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(r.x,r.y,2.2,0,Math.PI*2);ctx.fill();if(r.y<=r.ty){burst(r.x,r.y,r.c);return false}return true});
- sparks=sparks.filter(p=>p.life>0);for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.986;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max)*(p.tw?.85:1);ctx.fillStyle=p.c;ctx.shadowBlur=p.flash?24:10;ctx.shadowColor=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.size*(p.flash?Math.max(.1,p.life/p.max):1),0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame)}
- for(let i=0;i<7;i++)setTimeout(launch,i*210);requestAnimationFrame(frame);
+ sparks=sparks.filter(p=>p.life>0);
+ for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.986;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max)*(p.tw?.55:1)*.65;ctx.fillStyle=p.c;ctx.shadowBlur=p.flash?24:10;ctx.shadowColor=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.size*(p.flash?Math.max(.1,p.life/p.max):1),0,Math.PI*2);ctx.fill()}
+ ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame)}
+ for(let i=0;i<7;i++)setTimeout(launch,i*210);
+ requestAnimationFrame(frame);
 })();
 </script>
 </body>
