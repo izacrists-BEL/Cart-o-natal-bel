@@ -22,7 +22,9 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:cente
 .foto{position:relative;z-index:5;height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:contrast(1.12) brightness(1.08) saturate(1.08) drop-shadow(0 8px 15px #000)}
 @keyframes entrada{to{opacity:1;transform:translateY(0) scale(1)}}
 .mensagem{position:relative;z-index:5;max-width:590px;margin:8px auto 0;color:#fff8ed;font-size:clamp(1.05rem,2.8vw,1.35rem);line-height:1.55;text-shadow:0 2px 8px #0009}
-.brinde{position:relative;z-index:5;margin:17px 0 0;color:#ffdf9a;font:600 1rem Arial,sans-serif;letter-spacing:.04em}
+.brinde{position:relative;z-index:20;display:block;margin:17px auto 0;padding:14px 22px;border:1px solid #ffe5a8;border-radius:40px;background:linear-gradient(135deg,#18345d,#60416b);color:#fff0c7;font:700 1rem Arial,sans-serif;letter-spacing:.04em;box-shadow:0 0 22px #ffd16677;cursor:pointer;animation:brilho 1.8s ease-in-out infinite alternate}
+.brinde-texto{position:relative;z-index:5;margin:10px 0 0;color:#ffdf9a;font:600 1rem Arial,sans-serif;letter-spacing:.04em}
+@keyframes brilho{from{box-shadow:0 0 12px #ffd16655}to{box-shadow:0 0 28px #ffd166cc}}
 .assinatura{position:relative;z-index:5;margin:18px 0 0;font:italic 800 clamp(1.45rem,4.5vw,2.15rem) Arial,sans-serif;letter-spacing:.035em;color:#fff;text-shadow:0 2px 5px #07345f,0 0 12px #fff,0 0 26px #ffe29a}
 #fogos{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 #ativarSom{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:20;padding:14px 24px;border:1px solid #ffe5a8;border-radius:30px;background:#14264a;color:#ffe5a8;font-weight:bold;font-size:15px;box-shadow:0 0 18px #ffd16666;cursor:pointer}
@@ -39,75 +41,57 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:cente
 <p class="intro">Uma noite para celebrar novos começos ✨</p>
 <div class="foto-wrap"><img class="foto" src="minha-foto.png" alt="Bel sorrindo e brindando com uma taça"></div>
 <p class="mensagem">Bel deseja a você e sua família um Feliz Ano Novo! Que 2027 seja um ano de muita saúde, paz, amor, prosperidade e abundantes bênçãos. Que não faltem motivos para sorrir, sonhos para realizar e conquistas para celebrar!</p>
-<p class="brinde">🥂 Feliz 2027! Que seja um ano extraordinário!</p>
+<button class="brinde" id="taça" type="button" onclick="iniciarFesta()">
+  🥂 TOQUE NA TAÇA PARA CELEBRAR!
+</button>
+<p class="brinde-texto">Feliz 2027! Que seja um ano extraordinário!</p>
 <p class="assinatura">Com carinho, Bel! ❤️</p>
 </section></main>
-
-<audio id="musica" loop preload="auto"><source src="musica-ano-novo.mp3" type="audio/mpeg"></audio>
-<audio id="somFogos" preload="auto"><source src="fogos.mp3" type="audio/mpeg"></audio>
-<button id="ativarSom" onclick="iniciarFesta()">🎶 ATIVAR MÚSICA E FOGOS 🔊</button>
-
+<audio id="musica" loop preload="auto"><source src="musica-ano-novo.wav" type="audio/wav"></audio>
+<audio id="somFogos" preload="auto"><source src="fogos.wav" type="audio/wav"></audio>
+<div id="avisoSom" style="position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;color:#ffe5a8;background:#14264a;padding:8px 13px;border-radius:18px;font:12px Arial,sans-serif;text-align:center;white-space:nowrap">
+Toque na taça para iniciar a música e os fogos
+</div>
 <script>
 let somAtivo=false;
 function iniciarFesta(){
+ if(somAtivo)return;
  const musica=document.getElementById('musica');
- musica.volume=0.45;
+ musica.volume=0.42;
  musica.play().then(()=>{
   somAtivo=true;
-  document.getElementById('ativarSom').innerText='🎆 FESTA ATIVADA! FELIZ 2027! ❤️';
- }).catch(()=>alert('Toque novamente para ativar a música.'));
+  const aviso=document.getElementById('avisoSom');
+  if(aviso) aviso.textContent='🎶 Música ligada! Aproveite os fogos! 🎆';
+  const t=document.getElementById('taça');
+  if(t) t.textContent='🥂 SAÚDE! FELIZ 2027! 🎆';
+ }).catch(()=>{
+  const aviso=document.getElementById('avisoSom');
+  if(aviso) aviso.textContent='Toque novamente na taça para liberar o áudio.';
+ });
 }
 function tocarExplosao(){
  if(!somAtivo)return;
- const audio=document.getElementById('somFogos');
- const explosao=audio.cloneNode();
- explosao.volume=0.65;
- explosao.play().catch(()=>{});
+ const audio=document.getElementById('somFogos').cloneNode();
+ audio.volume=0.55;
+ audio.play().catch(()=>{});
 }
 (()=>{
- const canvas=document.getElementById('fogos');
- const ctx=canvas.getContext('2d');
+ const canvas=document.getElementById('fogos'),ctx=canvas.getContext('2d');
  let w,h,rockets=[],sparks=[],last=0;
  const colors=['#ffd166','#ff5c8a','#f7aef8','#70e1ff','#ffffff','#b8f28b','#ff9f43','#c9a0ff'];
- function resize(){
-  const d=Math.min(devicePixelRatio||1,2);
-  w=innerWidth;h=innerHeight;
-  canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);
- }
+ function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)}
  addEventListener('resize',resize);resize();
- function launch(){
-  const x=35+Math.random()*(w-70),y=h+8,target=45+Math.random()*h*.48;
-  const c=colors[Math.floor(Math.random()*colors.length)];
-  rockets.push({x,y,tx:x+(Math.random()-.5)*90,ty:target,v:5+Math.random()*2.5,c,trail:[]});
- }
+ function launch(){const x=35+Math.random()*(w-70),y=h+8,target=45+Math.random()*h*.48,c=colors[Math.floor(Math.random()*colors.length)];rockets.push({x,y,tx:x+(Math.random()-.5)*90,ty:target,v:5+Math.random()*2.5,c,trail:[]})}
  function burst(x,y,c){
-  tocarExplosao();
-  const n=105+Math.floor(Math.random()*65),kind=Math.random();
-  for(let i=0;i<n;i++){
-   const a=Math.PI*2*i/n+(Math.random()-.5)*.12;
-   const sp=kind<.3?2.2+Math.random()*2.5:1.1+Math.random()*5.1;
-   sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:55+Math.random()*45,max:100,c,size:1+Math.random()*2.3,tw:Math.random()});
-  }
+  tocarExplosao();const n=105+Math.floor(Math.random()*65),kind=Math.random();
+  for(let i=0;i<n;i++){const a=Math.PI*2*i/n+(Math.random()-.5)*.12,sp=kind<.3?2.2+Math.random()*2.5:1.1+Math.random()*5.1;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:55+Math.random()*45,max:100,c,size:1+Math.random()*2.3,tw:Math.random()})}
   sparks.push({x,y,vx:0,vy:0,life:18,max:18,c,size:5,flash:true});
  }
  function frame(t){
-  ctx.clearRect(0,0,w,h);
-  if(t-last>390){launch();last=t}
-  rockets=rockets.filter(r=>{
-   r.trail.push({x:r.x,y:r.y});if(r.trail.length>7)r.trail.shift();
-   r.y-=r.v;r.x+=(r.tx-r.x)*.018;
-   ctx.strokeStyle=r.c;ctx.lineWidth=2;ctx.beginPath();
-   r.trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
-   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(r.x,r.y,2.2,0,Math.PI*2);ctx.fill();
-   if(r.y<=r.ty){burst(r.x,r.y,r.c);return false}return true;
-  });
+  ctx.clearRect(0,0,w,h);if(t-last>390){launch();last=t}
+  rockets=rockets.filter(r=>{r.trail.push({x:r.x,y:r.y});if(r.trail.length>7)r.trail.shift();r.y-=r.v;r.x+=(r.tx-r.x)*.018;ctx.strokeStyle=r.c;ctx.lineWidth=2;ctx.beginPath();r.trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(r.x,r.y,2.2,0,Math.PI*2);ctx.fill();if(r.y<=r.ty){burst(r.x,r.y,r.c);return false}return true});
   sparks=sparks.filter(p=>p.life>0);
-  for(const p of sparks){
-   p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.986;p.life--;
-   ctx.globalAlpha=Math.max(0,p.life/p.max)*(p.tw?.55:1)*.65;
-   ctx.fillStyle=p.c;ctx.shadowBlur=p.flash?24:10;ctx.shadowColor=p.c;
-   ctx.beginPath();ctx.arc(p.x,p.y,p.size*(p.flash?Math.max(.1,p.life/p.max):1),0,Math.PI*2);ctx.fill();
-  }
+  for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.986;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max)*(p.tw?.55:1)*.65;ctx.fillStyle=p.c;ctx.shadowBlur=p.flash?24:10;ctx.shadowColor=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.size*(p.flash?Math.max(.1,p.life/p.max):1),0,Math.PI*2);ctx.fill()}
   ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame);
  }
  for(let i=0;i<7;i++)setTimeout(launch,i*210);
