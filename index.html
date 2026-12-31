@@ -1,403 +1,72 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#020817">
-  <title>Feliz Natal!</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: #fff;
-      font-family: Georgia, "Times New Roman", serif;
-      background: #020817;
-    }
-    .cena {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      z-index: 0;
-      background: linear-gradient(180deg, #010513 0%, #03102c 45%, #071b3d 100%);
-    }
-    .estrelas {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(#fff 1px, transparent 1.7px),
-        radial-gradient(#d7e8ff 1px, transparent 1.8px),
-        radial-gradient(#ffe2a0 1px, transparent 2px);
-      background-size: 71px 67px, 113px 107px, 173px 151px;
-      background-position: 12px 18px, 43px 51px, 80px 30px;
-    }
-    .luar {
-      position: absolute;
-      top: 8%;
-      right: 13%;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #fff1c9;
-      box-shadow: 0 0 30px 12px #ffd98a88, 0 0 100px 35px #ffcf7040;
-    }
-    main {
-      position: relative;
-      z-index: 2;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 35px 14px 90px;
-      text-align: center;
-    }
-    .cartao {
-      width: min(760px, 100%);
-      padding: 25px 20px 30px;
-    }
-    .chamada {
-      position: relative;
-      z-index: 5;
-      margin: 0;
-      color: #ffe5a8;
-      font-size: clamp(2.5rem, 8vw, 5.3rem);
-      line-height: 1.03;
-      text-shadow: 0 0 12px #ffc75b, 0 0 34px #ff9e36;
-    }
-    .ano {
-      position: relative;
-      z-index: 5;
-      margin: 8px 0 0;
-      font: 700 clamp(1.3rem, 4vw, 2rem) / 1.2 Arial, sans-serif;
-      letter-spacing: 0.16em;
-      color: #fff;
-      text-shadow: 0 3px 0 #8b1e24, 0 0 25px #ffd88a;
-    }
-    .intro {
-      position: relative;
-      z-index: 5;
-      margin: 10px 0 0;
-      color: #fff3d9;
-      font: 600 0.9rem Arial, sans-serif;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-    .foto-wrap {
-      width: min(430px, 92%);
-      height: clamp(330px, 54vh, 490px);
-      margin: 0 auto;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      opacity: 0;
-      transform: translateY(30px) scale(0.96);
-      animation: entrada 1.4s ease-out 0.6s forwards;
-    }
-    .foto-wrap::before {
-      content: "";
-      position: absolute;
-      bottom: 7px;
-      width: 85%;
-      height: 58%;
-      border-radius: 50%;
-      background: radial-gradient(ellipse, #ffd27a77, transparent 70%);
-      filter: blur(16px);
-    }
-    .foto {
-      position: relative;
-      z-index: 5;
-      height: 100%;
-      width: 100%;
-      object-fit: contain;
-      object-position: center bottom;
-      filter: contrast(1.12) brightness(1.08) saturate(1.08) drop-shadow(0 8px 15px #000);
-    }
-    @keyframes entrada {
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .mensagem {
-      position: relative;
-      z-index: 5;
-      max-width: 590px;
-      margin: 8px auto 0;
-      color: #fff8ed;
-      font-size: clamp(1.05rem, 2.8vw, 1.35rem);
-      line-height: 1.55;
-      text-shadow: 0 2px 8px #0009;
-    }
-    .convite {
-      position: relative;
-      z-index: 20;
-      margin: 12px auto 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-    .seta {
-      font: 900 2.5rem / 1 Arial, sans-serif;
-      color: #ffe5a8;
-      text-shadow: 0 0 12px #ffc75b, 0 0 24px #ff9e36;
-      animation: aponta 0.75s ease-in-out infinite alternate;
-    }
-    @keyframes aponta {
-      from { transform: translateY(-5px); }
-      to { transform: translateY(8px); }
-    }
-    .brinde {
-      position: relative;
-      z-index: 20;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 6px auto 0;
-      padding: 14px 24px;
-      border: 1px solid #ffe5a8;
-      border-radius: 40px;
-      background: linear-gradient(135deg, #7a1c24, #18345d);
-      color: #fff0c7;
-      font: 700 1rem Arial, sans-serif;
-      letter-spacing: 0.04em;
-      box-shadow: 0 0 22px #ffd16677;
-      cursor: pointer;
-      animation: brilho 1.8s ease-in-out infinite alternate;
-    }
-    .brinde:active { transform: scale(0.97); }
-    .brinde-texto {
-      position: relative;
-      z-index: 5;
-      margin: 10px 0 0;
-      color: #ffdf9a;
-      font: 600 1rem Arial, sans-serif;
-      letter-spacing: 0.04em;
-    }
-    @keyframes brilho {
-      from { box-shadow: 0 0 12px #ffd16655; }
-      to { box-shadow: 0 0 28px #ffd166cc; }
-    }
-    .assinatura {
-      position: relative;
-      z-index: 5;
-      margin: 18px 0 0;
-      font: italic 800 clamp(1.45rem, 4.5vw, 2.15rem) Arial, sans-serif;
-      letter-spacing: 0.035em;
-      color: #fff;
-      text-shadow: 0 2px 5px #07345f, 0 0 12px #fff, 0 0 26px #ffe29a;
-    }
-    #fogos {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 4;
-      pointer-events: none;
-    }
-    #avisoSom {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 20;
-      color: #ffe5a8;
-      background: #14264a;
-      padding: 8px 13px;
-      border-radius: 18px;
-      font: 12px Arial, sans-serif;
-      text-align: center;
-      max-width: calc(100% - 24px);
-    }
-    body.festa-iniciada .seta,
-    body.festa-iniciada #instrucaoBrinde {
-      display: none;
-    }
-    @media (max-width: 480px) {
-      .cartao { padding: 23px 12px 26px; }
-      .foto-wrap { height: 370px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .foto-wrap { opacity: 1; transform: none; animation: none; }
-      .seta { animation: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#031b49">
+<title>Feliz Ano Novo 2027 — Com carinho, Bel</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%}
+body{min-height:100vh;overflow-x:hidden;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 32%,#14539a 0%,#082e68 43%,#03112e 100%)}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:
+radial-gradient(ellipse at 50% 80%,#1b65a733,transparent 48%),
+linear-gradient(180deg,#061b43 0%,#07346d 48%,#020b22 100%)}
+.sky:before,.sky:after{content:"";position:absolute;inset:-30%;background-image:
+radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#b9dcff 1px,transparent 1.7px),radial-gradient(#ffe7a6 1px,transparent 1.8px);
+background-size:67px 71px,113px 109px,173px 157px;background-position:8px 13px,44px 31px,82px 77px;opacity:.72;animation:twinkle 5s ease-in-out infinite alternate}
+.sky:after{transform:rotate(17deg);opacity:.38;animation-delay:-2s}
+@keyframes twinkle{from{opacity:.28}to{opacity:.85}}
+main{position:relative;z-index:1;min-height:100vh;display:flex;justify-content:center;text-align:center;padding:24px 14px 42px}
+.card{width:min(720px,100%);padding:8px 12px 30px}
+h1{margin:0;color:#ffe5a0;font-size:clamp(2.6rem,10vw,5rem);line-height:1.05;text-shadow:0 0 12px #ffcf70,0 0 34px #e99a34}
+.year{margin:8px 0 5px;font:800 clamp(1.35rem,5vw,2rem)/1.2 Arial,sans-serif;letter-spacing:.2em;color:#fff;text-shadow:0 0 18px #9bd5ff}
+.subtitle{margin:0 0 8px;color:#d9edff;font:600 .82rem Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.photo-area{position:relative;width:min(530px,100%);height:min(59vh,650px);min-height:360px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.photo{height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 24px #0009);animation:appear 1.2s ease-out both}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+/* Área invisível alinhada sobre a taça que Bel segura na foto. */
+.glass-touch{position:absolute;z-index:5;left:13.5%;top:19%;width:23%;height:39%;border:0;border-radius:45%;background:transparent;cursor:pointer;touch-action:manipulation}
+.glass-touch:focus-visible{outline:2px dashed #ffe6a3;outline-offset:4px}
+.hint{margin:-2px auto 12px;color:#ffe7ad;font:700 .95rem Arial,sans-serif;text-shadow:0 0 12px #ffc65c;animation:pulse 1.5s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.62;transform:scale(1.025)}}
+.message{max-width:610px;margin:8px auto 0;color:#fff;font-size:clamp(1.03rem,3.5vw,1.28rem);line-height:1.55;text-shadow:0 2px 9px #0009}
+.signature{margin:14px 0 0;color:#ffe6ad;font:italic 800 clamp(1.5rem,5vw,2.1rem) Arial,sans-serif;text-shadow:0 0 15px #f3b95d}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#status{position:relative;z-index:6;min-height:18px;margin:12px auto 0;color:#d9edff;font:12px Arial,sans-serif}
+@media(max-width:480px){main{padding:18px 10px 30px}.card{padding-left:4px;padding-right:4px}.photo-area{height:54vh;min-height:340px}.glass-touch{left:13%;top:19%;width:24%;height:39%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+</style>
 </head>
 <body>
-  <div class="cena" aria-hidden="true">
-    <div class="estrelas"></div>
-    <div class="luar"></div>
-  </div>
-  <canvas id="fogos" aria-hidden="true"></canvas>
-
-  <main>
-    <section class="cartao">
-      <h1 class="chamada">Feliz Natal!</h1>
-      <p class="ano">NOITE DE LUZ &amp; PAZ</p>
-      <p class="intro">Uma noite para celebrar o amor ✨</p>
-
-      <div class="foto-wrap">
-        <img class="foto" src="minha-foto.png" alt="Bel sorrindo e brindando com uma taça">
-      </div>
-
-      <p class="mensagem">Bel deseja a você e sua família um Feliz Ano Novo! Que 2027 seja um ano de muita saúde, paz, amor, prosperidade e abundantes bênçãos. Que não faltem motivos para sorrir, sonhos para realizar e conquistas para celebrar!</p>
-
-      <div class="convite" id="convite">
-        <span class="seta" aria-hidden="true">⬇</span>
-        <span class="brinde-texto" id="instrucaoBrinde">Toque na taça para começar a surpresa!</span>
-        <button class="brinde" id="taca" type="button" aria-label="Brindar com a taça para iniciar música e fogos">
-          🥂 TOQUE NA TAÇA PARA CELEBRAR!
-        </button>
-      </div>
-
-      <p class="brinde-texto">Que seja um Natal abençoado e cheio de alegria!</p>
-      <p class="assinatura">Com carinho, Bel! ❤️</p>
-    </section>
-  </main>
-
-  <audio id="musica" loop preload="auto">
-    <source src="musica-ano-novo.wav" type="audio/wav">
-  </audio>
-  <audio id="somFogos" loop preload="auto">
-    <source src="fogos.wav" type="audio/wav">
-  </audio>
-
-  <div id="avisoSom">Toque na taça para iniciar a música e os fogos 🎆</div>
-
-  <script>
-    let festaIniciada = false;
-    const canvas = document.getElementById("fogos");
-    const ctx = canvas.getContext("2d");
-    let w = 0, h = 0, rockets = [], sparks = [], last = 0;
-    const colors = ["#ffd166", "#ff5c8a", "#f7aef8", "#70e1ff", "#ffffff", "#b8f28b", "#ff9f43", "#c9a0ff"];
-
-    function resize() {
-      const d = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = w * d;
-      canvas.height = h * d;
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    function launch() {
-      const x = 35 + Math.random() * Math.max(1, w - 70);
-      const y = h + 8;
-      const target = 45 + Math.random() * h * 0.48;
-      const c = colors[Math.floor(Math.random() * colors.length)];
-      rockets.push({
-        x, y,
-        tx: x + (Math.random() - 0.5) * 90,
-        ty: target,
-        v: 5 + Math.random() * 2.5,
-        c,
-        trail: []
-      });
-    }
-
-    function burst(x, y, c) {
-      const n = 105 + Math.floor(Math.random() * 65);
-      const kind = Math.random();
-      for (let i = 0; i < n; i++) {
-        const a = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.12;
-        const sp = kind < 0.3 ? 2.2 + Math.random() * 2.5 : 1.1 + Math.random() * 5.1;
-        sparks.push({
-          x, y,
-          vx: Math.cos(a) * sp,
-          vy: Math.sin(a) * sp,
-          life: 55 + Math.random() * 45,
-          max: 100,
-          c,
-          size: 1 + Math.random() * 2.3,
-          tw: Math.random()
-        });
-      }
-      sparks.push({ x, y, vx: 0, vy: 0, life: 18, max: 18, c, size: 5, flash: true });
-    }
-
-    function frame(t) {
-      if (!festaIniciada) return;
-      ctx.clearRect(0, 0, w, h);
-
-      if (t - last > 390) {
-        launch();
-        last = t;
-      }
-
-      rockets = rockets.filter((r) => {
-        r.trail.push({ x: r.x, y: r.y });
-        if (r.trail.length > 7) r.trail.shift();
-        r.y -= r.v;
-        r.x += (r.tx - r.x) * 0.018;
-
-        ctx.strokeStyle = r.c;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        r.trail.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-        ctx.stroke();
-
-        ctx.fillStyle = "#fff";
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (r.y <= r.ty) {
-          burst(r.x, r.y, r.c);
-          return false;
-        }
-        return true;
-      });
-
-      sparks = sparks.filter((p) => p.life > 0);
-      for (const p of sparks) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.035;
-        p.vx *= 0.986;
-        p.life--;
-
-        ctx.globalAlpha = Math.max(0, p.life / p.max) * (p.tw ? 0.55 : 1) * 0.65;
-        ctx.fillStyle = p.c;
-        ctx.shadowBlur = p.flash ? 24 : 10;
-        ctx.shadowColor = p.c;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * (p.flash ? Math.max(0.1, p.life / p.max) : 1), 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.globalAlpha = 1;
-      ctx.shadowBlur = 0;
-      requestAnimationFrame(frame);
-    }
-
-    async function iniciarFesta() {
-      if (festaIniciada) return;
-      festaIniciada = true;
-      document.body.classList.add("festa-iniciada");
-
-      const musica = document.getElementById("musica");
-      const somFogos = document.getElementById("somFogos");
-      const aviso = document.getElementById("avisoSom");
-
-      musica.volume = 0.65;
-      somFogos.volume = 0.85;
-
-      const resultados = await Promise.allSettled([musica.play(), somFogos.play()]);
-      const algumFalhou = resultados.some((r) => r.status === "rejected");
-
-      if (aviso) {
-        aviso.textContent = algumFalhou
-          ? "Fogos ativados! Se o som não tocar, confira os arquivos .wav no repositório."
-          : "Música e fogos ativados! 🎄🎆";
-      }
-
-      launch();
-      setTimeout(launch, 160);
-      requestAnimationFrame(frame);
-    }
-
-    document.getElementById("taca").addEventListener("click", iniciarFesta);
-  </script>
-</body>
-</html>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<main><section class="card">
+<h1>Feliz Ano Novo!</h1>
+<p class="year">2027</p>
+<p class="subtitle">Uma nova página, mil motivos para celebrar ✨</p>
+<div class="photo-area">
+<img class="photo" src="minha-foto.png" alt="Bel sorrindo e segurando uma taça de champanhe">
+<button class="glass-touch" id="glassTouch" type="button" aria-label="Toque na taça para iniciar a música e os fogos"></button>
+</div>
+<p class="hint" id="hint">🥂 Toque na taça que está na minha mão!</p>
+<p class="message">Bel deseja a você e sua família um Feliz Ano Novo! Que 2027 seja repleto de saúde, paz, amor, prosperidade e bênçãos. Que nunca faltem motivos para sorrir, sonhos para realizar e momentos especiais para celebrar. Que seja um ano iluminado e cheio de esperança!</p>
+<p class="signature">Com carinho, Bel! ❤️</p>
+<div id="status" aria-live="polite">Toque na taça para começar a celebração 🎆</div>
+</section></main>
+<audio id="music" src="musica-ano-novo.wav" preload="auto" loop></audio>
+<audio id="boom" src="fogos.wav" preload="auto" loop></audio>
+<script>
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+let W=0,H=0,dpr=1,active=false,rockets=[],particles=[],last=0;
+const palette=['#ffe18a','#ff5d9e','#79e4ff','#ffffff','#b8ffb0','#c7a0ff','#ff9f43'];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+function launch(){let x=35+Math.random()*(W-70),color=palette[Math.floor(Math.random()*palette.length)];rockets.push({x,y:H+5,tx:x+(Math.random()-.5)*100,ty:45+Math.random()*H*.48,v:5+Math.random()*2.5,color,trail:[]})}
+function burst(x,y,color){let count=115+Math.floor(Math.random()*65);for(let i=0;i<count;i++){let a=Math.PI*2*i/count,sp=1.5+Math.random()*5;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:65+Math.random()*35,max:100,color,size:1+Math.random()*2.2})}}
+function animate(t){if(!active)return;ctx.clearRect(0,0,W,H);if(t-last>360){launch();if(Math.random()>.45)launch();last=t}
+rockets=rockets.filter(r=>{r.trail.push({x:r.x,y:r.y});if(r.trail.length>8)r.trail.shift();r.y-=r.v;r.x+=(r.tx-r.x)*.018;ctx.strokeStyle=r.color;ctx.lineWidth=2;ctx.beginPath();r.trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();if(r.y<=r.ty){burst(r.x,r.y,r.color);return false}return true});
+particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.986;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=12;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(animate)}
+document.getElementById('glassTouch').addEventListener('click',async()=>{if(active)return;active=true;document.getElementById('hint').textContent='🥂 Saúde! Feliz 2027!';document.getElementById('status').textContent='Música e fogos ativados! 🎶🎆';const music=document.getElementById('music'),boom=document.getElementById('boom');music.volume=.7;boom.volume=.85;const results=await Promise.allSettled([music.play(),boom.play()]);if(results.some(r=>r.status==='rejected'))document.getElementById('status').textContent='Os fogos visuais começaram. Verifique os arquivos de áudio se o som não tocar.';launch();setTimeout(launch,150);requestAnimationFrame(animate)});
+</script>
+</body></html>
