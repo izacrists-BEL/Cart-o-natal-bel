@@ -8,13 +8,11 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;width:100%}
-body{min-height:100vh;overflow-x:hidden;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 32%,#14539a 0%,#082e68 43%,#03112e 100%)}
-.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:
-radial-gradient(ellipse at 50% 80%,#1b65a733,transparent 48%),
-linear-gradient(180deg,#061b43 0%,#07346d 48%,#020b22 100%)}
+body{min-height:100vh;overflow-x:hidden;color:#fff;font-family:Georgia,"Times New Roman",serif;background:#020817}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,rgba(1,8,23,.28) 0%,rgba(1,8,23,.16) 42%,rgba(1,8,23,.48) 100%),url("praia-noite-fogos.png") center center / cover no-repeat}
 .sky:before,.sky:after{content:"";position:absolute;inset:-30%;background-image:
 radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#b9dcff 1px,transparent 1.7px),radial-gradient(#ffe7a6 1px,transparent 1.8px);
-background-size:67px 71px,113px 109px,173px 157px;background-position:8px 13px,44px 31px,82px 77px;opacity:.72;animation:twinkle 5s ease-in-out infinite alternate}
+background-size:67px 71px,113px 109px,173px 157px;background-position:8px 13px,44px 31px,82px 77px;opacity:.52;animation:twinkle 5s ease-in-out infinite alternate}
 .sky:after{transform:rotate(17deg);opacity:.38;animation-delay:-2s}
 @keyframes twinkle{from{opacity:.28}to{opacity:.85}}
 main{position:relative;z-index:1;min-height:100vh;display:flex;justify-content:center;text-align:center;padding:24px 14px 42px}
@@ -28,12 +26,17 @@ h1{margin:0;color:#ffe5a0;font-size:clamp(2.6rem,10vw,5rem);line-height:1.05;tex
 /* Área invisível alinhada sobre a taça que Bel segura na foto. */
 .glass-touch{position:absolute;z-index:5;left:13.5%;top:19%;width:23%;height:39%;border:0;border-radius:45%;background:transparent;cursor:pointer;touch-action:manipulation}
 .glass-touch:focus-visible{outline:2px dashed #ffe6a3;outline-offset:4px}
+.glass-arrow{position:absolute;z-index:6;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 5px #000)}
+.glass-arrow path{animation:arrowPulse 1.25s ease-in-out infinite alternate}
+.glass-arrow text{font:700 3.2px Arial,sans-serif;letter-spacing:.45px;fill:#ffe6a3}
+@keyframes arrowPulse{from{opacity:.68}to{opacity:1;stroke-width:3.2}}
 .hint{margin:-2px auto 12px;color:#ffe7ad;font:700 .95rem Arial,sans-serif;text-shadow:0 0 12px #ffc65c;animation:pulse 1.5s ease-in-out infinite alternate}
 @keyframes pulse{to{opacity:.62;transform:scale(1.025)}}
 .message{max-width:610px;margin:8px auto 0;color:#fff;font-size:clamp(1.03rem,3.5vw,1.28rem);line-height:1.55;text-shadow:0 2px 9px #0009}
 .signature{margin:14px 0 0;color:#ffe6ad;font:italic 800 clamp(1.5rem,5vw,2.1rem) Arial,sans-serif;text-shadow:0 0 15px #f3b95d}
 #fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 #status{position:relative;z-index:6;min-height:18px;margin:12px auto 0;color:#d9edff;font:12px Arial,sans-serif}
+.credit{position:relative;z-index:6;margin:8px auto 0;font:10px Arial,sans-serif;color:#d2e3f8;opacity:.75}
 @media(max-width:480px){main{padding:18px 10px 30px}.card{padding-left:4px;padding-right:4px}.photo-area{height:54vh;min-height:340px}.glass-touch{left:13%;top:19%;width:24%;height:39%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 </style>
@@ -48,14 +51,16 @@ h1{margin:0;color:#ffe5a0;font-size:clamp(2.6rem,10vw,5rem);line-height:1.05;tex
 <div class="photo-area">
 <img class="photo" src="minha-foto.png" alt="Bel sorrindo e segurando uma taça de champanhe">
 <button class="glass-touch" id="glassTouch" type="button" aria-label="Toque na taça para iniciar a música e os fogos"></button>
+<svg class="glass-arrow" viewBox="0 0 100 100" aria-hidden="true"><defs><marker id="arrowHead" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#ffe6a3" stroke-width="1.5"/></marker></defs><path d="M82 10 C78 20 62 25 47 29 C36 32 30 36 26 43" fill="none" stroke="#ffe6a3" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrowHead)"/><text x="80" y="7" text-anchor="end">TOQUE NA TAÇA</text></svg>
 </div>
 <p class="hint" id="hint">🥂 Toque na taça que está na minha mão!</p>
 <p class="message">Bel deseja a você e sua família um Feliz Ano Novo! Que 2027 seja repleto de saúde, paz, amor, prosperidade e bênçãos. Que nunca faltem motivos para sorrir, sonhos para realizar e momentos especiais para celebrar. Que seja um ano iluminado e cheio de esperança!</p>
 <p class="signature">Com carinho, Bel! ❤️</p>
 <div id="status" aria-live="polite">Toque na taça para começar a celebração 🎆</div>
+<p class="credit">Efeito sonoro: Alexander · <a href="https://orangefreesounds.com/real-firework-explosions-sound-effect/" target="_blank" rel="noopener" style="color:#d6e9ff">Orange Free Sounds</a></p>
 </section></main>
 <audio id="music" src="musica-ano-novo.wav" preload="auto" loop></audio>
-<audio id="boom" src="fogos.wav" preload="auto" loop></audio>
+<audio id="boom" src="https://orangefreesounds.com/wp-content/uploads/2022/06/Real-firework-explosions-sound-effect.mp3" preload="none" loop></audio>
 <script>
 const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
 let W=0,H=0,dpr=1,active=false,rockets=[],particles=[],last=0;
