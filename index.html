@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#031b49">
+<title>Feliz Ano Novo 2027 — Com carinho, Bel</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%}
+body{min-height:100vh;overflow-x:hidden;color:#fff;font-family:Georgia,"Times New Roman",serif;background:#020817}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,rgba(1,8,23,.28) 0%,rgba(1,8,23,.16) 42%,rgba(1,8,23,.48) 100%),url("praia-noite-fogos.png") center center / cover no-repeat}
+.sky:before,.sky:after{content:"";position:absolute;inset:-30%;background-image:
+radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#b9dcff 1px,transparent 1.7px),radial-gradient(#ffe7a6 1px,transparent 1.8px);
+background-size:67px 71px,113px 109px,173px 157px;background-position:8px 13px,44px 31px,82px 77px;opacity:.52;animation:twinkle 5s ease-in-out infinite alternate}
+.sky:after{transform:rotate(17deg);opacity:.38;animation-delay:-2s}
+@keyframes twinkle{from{opacity:.28}to{opacity:.85}}
+main{position:relative;z-index:1;min-height:100vh;display:flex;justify-content:center;text-align:center;padding:24px 14px 42px}
+.card{width:min(720px,100%);padding:8px 12px 30px}
+h1{margin:0;color:#ffe5a0;font-size:clamp(2.6rem,10vw,5rem);line-height:1.05;text-shadow:0 0 12px #ffcf70,0 0 34px #e99a34}
+.year{margin:8px 0 5px;font:800 clamp(1.35rem,5vw,2rem)/1.2 Arial,sans-serif;letter-spacing:.2em;color:#fff;text-shadow:0 0 18px #9bd5ff}
+.subtitle{margin:0 0 8px;color:#d9edff;font:600 .82rem Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.photo-area{position:relative;width:min(530px,100%);height:min(59vh,650px);min-height:360px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.photo{height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 24px #0009);animation:appear 1.2s ease-out both}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+/* Área invisível alinhada sobre a taça que Bel segura na foto. */
+.glass-touch{position:absolute;z-index:5;left:13.5%;top:19%;width:23%;height:39%;border:0;border-radius:45%;background:transparent;cursor:pointer;touch-action:manipulation}
+.glass-touch:focus-visible{outline:2px dashed #ffe6a3;outline-offset:4px}
+.glass-arrow{position:absolute;z-index:6;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 5px #000)}
+.glass-arrow path{animation:arrowPulse 1.25s ease-in-out infinite alternate}
+.glass-arrow text{font:700 3.2px Arial,sans-serif;letter-spacing:.45px;fill:#ffe6a3}
+@keyframes arrowPulse{from{opacity:.68}to{opacity:1;stroke-width:3.2}}
+.hint{margin:-2px auto 12px;color:#ffe7ad;font:700 .95rem Arial,sans-serif;text-shadow:0 0 12px #ffc65c;animation:pulse 1.5s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.62;transform:scale(1.025)}}
+.message{max-width:610px;margin:8px auto 0;color:#fff;font-size:clamp(1.03rem,3.5vw,1.28rem);line-height:1.55;text-shadow:0 2px 9px #0009}
+.signature{margin:14px 0 0;color:#ffe6ad;font:italic 800 clamp(1.5rem,5vw,2.1rem) Arial,sans-serif;text-shadow:0 0 15px #f3b95d}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#status{position:relative;z-index:6;min-height:18px;margin:12px auto 0;color:#d9edff;font:12px Arial,sans-serif}
+.credit{position:relative;z-index:6;margin:8px auto 0;font:10px Arial,sans-serif;color:#d2e3f8;opacity:.75}
+@media(max-width:480px){main{padding:18px 10px 30px}.card{padding-left:4px;padding-right:4px}.photo-area{height:54vh;min-height:340px}.glass-touch{left:13%;top:19%;width:24%;height:39%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<main><section class="card">
+<h1>Feliz Ano Novo!</h1>
+<p class="year">2027</p>
+<p class="subtitle">Uma nova página, mil motivos para celebrar ✨</p>
+<div class="photo-area">
+<img class="photo" src="minha-foto.png" alt="Bel sorrindo e segurando uma taça de champanhe">
+<button class="glass-touch" id="glassTouch" type="button" aria-label="Toque na taça para iniciar a música e os fogos"></button>
+<svg class="glass-arrow" viewBox="0 0 100 100" aria-hidden="true"><defs><marker id="arrowHead" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#ffe6a3" stroke-width="1.5"/></marker></defs><path d="M82 10 C78 20 62 25 47 29 C36 32 30 36 26 43" fill="none" stroke="#ffe6a3" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrowHead)"/><text x="80" y="7" text-anchor="end">TOQUE NA TAÇA</text></svg>
+</div>
+<p class="hint" id="hint">🥂 Toque na taça que está na minha mão!</p>
+<p class="message">Bel deseja a você e sua família um Feliz Ano Novo! Que 2027 seja repleto de saúde, paz, amor, prosperidade e bênçãos. Que nunca faltem motivos para sorrir, sonhos para realizar e momentos especiais para celebrar. Que seja um ano iluminado e cheio de esperança!</p>
+<p class="signature">Com carinho, Bel! ❤️</p>
+<div id="status" aria-live="polite">Toque na taça para começar a celebração 🎆</div>
+<p class="credit">Efeito sonoro: Alexander · <a href="https://orangefreesounds.com/real-firework-explosions-sound-effect/" target="_blank" rel="noopener" style="color:#d6e9ff">Orange Free Sounds</a></p>
+</section></main>
+<audio id="music" src="musica-ano-novo.wav" preload="auto" loop></audio>
+<audio id="boom" src="https://orangefreesounds.com/wp-content/uploads/2022/06/Real-firework-explosions-sound-effect.mp3" preload="none" loop></audio>
+<script>
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+let W=0,H=0,dpr=1,active=false,rockets=[],particles=[],last=0;
+const palette=['#ffe18a','#ff5d9e','#79e4ff','#ffffff','#b8ffb0','#c7a0ff','#ff9f43'];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+function launch(){let x=35+Math.random()*(W-70),color=palette[Math.floor(Math.random()*palette.length)];rockets.push({x,y:H+5,tx:x+(Math.random()-.5)*100,ty:45+Math.random()*H*.48,v:5+Math.random()*2.5,color,trail:[]})}
+function burst(x,y,color){let count=115+Math.floor(Math.random()*65);for(let i=0;i<count;i++){let a=Math.PI*2*i/count,sp=1.5+Math.random()*5;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:65+Math.random()*35,max:100,color,size:1+Math.random()*2.2})}}
+function animate(t){if(!active)return;ctx.clearRect(0,0,W,H);if(t-last>360){launch();if(Math.random()>.45)launch();last=t}
+rockets=rockets.filter(r=>{r.trail.push({x:r.x,y:r.y});if(r.trail.length>8)r.trail.shift();r.y-=r.v;r.x+=(r.tx-r.x)*.018;ctx.strokeStyle=r.color;ctx.lineWidth=2;ctx.beginPath();r.trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();if(r.y<=r.ty){burst(r.x,r.y,r.color);return false}return true});
+particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.986;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=12;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(animate)}
+document.getElementById('glassTouch').addEventListener('click',async()=>{if(active)return;active=true;document.getElementById('hint').textContent='🥂 Saúde! Feliz 2027!';document.getElementById('status').textContent='Música e fogos ativados! 🎶🎆';const music=document.getElementById('music'),boom=document.getElementById('boom');music.volume=.7;boom.volume=.85;const results=await Promise.allSettled([music.play(),boom.play()]);if(results.some(r=>r.status==='rejected'))document.getElementById('status').textContent='Os fogos visuais começaram. Verifique os arquivos de áudio se o som não tocar.';launch();setTimeout(launch,150);requestAnimationFrame(animate)});
+</script>
+</body></html>
